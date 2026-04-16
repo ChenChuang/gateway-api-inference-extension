@@ -203,8 +203,8 @@ func (opts *Options) Complete() error {
 }
 
 func (opts *Options) Validate() error {
-	if (opts.PoolName != "" && opts.EndpointSelector != "") || (opts.PoolName == "" && opts.EndpointSelector == "") {
-		return errors.New("either pool-name or endpoint-selector must be set")
+	if opts.PoolName == "" {
+		return errors.New("pool-name must be set")
 	}
 	if opts.EndpointSelector != "" {
 		if len(opts.EndpointTargetPorts) == 0 || len(opts.EndpointTargetPorts) > 8 {
